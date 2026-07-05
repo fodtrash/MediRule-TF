@@ -1,0 +1,23 @@
+// Caso de prueba: uso de una variable que nunca fue declarada.
+// El analizador semantico debe reportar error en 'colesterol'.
+
+protocolo ErrorNoDeclarada {
+
+    entradas {
+        glucosa_ayunas : decimal;
+    }
+
+    variables {
+        puntaje : entero = 0;
+    }
+
+    reglas {
+        si colesterol > 200.0 entonces {
+            asignar puntaje = puntaje + 1;
+        }
+    }
+
+    resultado {
+        retornar puntaje;
+    }
+}

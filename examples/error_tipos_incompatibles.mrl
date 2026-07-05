@@ -1,0 +1,29 @@
+// Caso de prueba: incompatibilidades de tipos.
+// 1. Comparar un logico con un numero.
+// 2. Asignar un texto a una variable entera.
+// 3. Asignar un decimal a un entero (narrowing prohibido).
+
+protocolo ErrorTipos {
+
+    entradas {
+        hba1c       : decimal;
+        tiene_dx    : logico;
+    }
+
+    variables {
+        puntaje : entero = 0;
+    }
+
+    reglas {
+        si tiene_dx > 5 entonces {
+            asignar puntaje = "alto";
+        }
+        si hba1c >= 6.5 entonces {
+            asignar puntaje = hba1c;
+        }
+    }
+
+    resultado {
+        retornar puntaje;
+    }
+}

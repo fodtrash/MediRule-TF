@@ -1,0 +1,24 @@
+// Caso de prueba: declaracion duplicada.
+// 'edad' se declara como entrada y luego como variable interna.
+
+protocolo ErrorDuplicado {
+
+    entradas {
+        edad : entero;
+    }
+
+    variables {
+        edad    : entero = 0;
+        puntaje : entero = 0;
+    }
+
+    reglas {
+        si edad >= 60 entonces {
+            asignar puntaje = puntaje + 1;
+        }
+    }
+
+    resultado {
+        retornar puntaje;
+    }
+}

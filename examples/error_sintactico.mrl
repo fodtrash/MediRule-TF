@@ -1,0 +1,18 @@
+// Caso de prueba: error sintactico (falta 'entonces' y punto y coma).
+
+protocolo ErrorSintaxis {
+
+    entradas {
+        glucosa_ayunas : decimal;
+    }
+
+    reglas {
+        si glucosa_ayunas > 126.0 {
+            recomendar "esto no deberia parsear"
+        }
+    }
+
+    resultado {
+        retornar 0;
+    }
+}

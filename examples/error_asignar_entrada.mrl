@@ -1,0 +1,25 @@
+// Caso de prueba: intentar modificar una entrada del paciente.
+// Las entradas son de solo lectura; el analizador debe rechazarlo.
+
+protocolo ErrorEntradaSoloLectura {
+
+    entradas {
+        glucosa_ayunas : decimal;
+        edad           : entero;
+    }
+
+    variables {
+        puntaje : entero = 0;
+    }
+
+    reglas {
+        si edad >= 60 entonces {
+            asignar glucosa_ayunas = 100.0;
+            asignar puntaje = puntaje + 1;
+        }
+    }
+
+    resultado {
+        retornar puntaje;
+    }
+}

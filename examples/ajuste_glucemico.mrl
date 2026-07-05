@@ -1,0 +1,37 @@
+// Protocolo simplificado de ajuste segun glucemia capilar.
+// Demuestra: aritmetica con promocion entero->decimal y retorno numerico.
+
+protocolo AjusteGlucemico {
+
+    entradas {
+        glucosa_capilar : decimal;   // mg/dL medida en el momento
+        dosis_actual    : entero;    // unidades de insulina basal
+        es_adulto_mayor : logico;
+    }
+
+    variables {
+        dosis_sugerida : decimal = 0.0;
+        ajuste         : decimal = 0.0;
+    }
+
+    reglas {
+        si glucosa_capilar > 180.0 entonces {
+            asignar ajuste = dosis_actual * 0.1;
+            recomendar "Hiperglucemia: considerar aumento del 10% de la dosis";
+        }
+
+        si glucosa_capilar < 70.0 entonces {
+            asignar ajuste = 0.0 - (dosis_actual * 0.2);
+            recomendar "HIPOGLUCEMIA: administrar 15g de carbohidratos de accion rapida";
+            recomendar "Reevaluar glucemia en 15 minutos";
+        }
+
+        si es_adulto_mayor == verdadero y glucosa_capilar < 90.0 entonces {
+            recomendar "Adulto mayor con glucemia limite: vigilancia estrecha";
+        }
+    }
+
+    resultado {
+        retornar dosis_actual + ajuste;
+    }
+}

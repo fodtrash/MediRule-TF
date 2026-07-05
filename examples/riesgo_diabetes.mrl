@@ -1,0 +1,72 @@
+// Protocolo de evaluacion de riesgo en pacientes con diabetes tipo 2.
+// Basado en umbrales de las guias ADA / ALAD:
+//   - Diagnostico: glucosa en ayunas >= 126 mg/dL o HbA1c >= 6.5%
+//   - Control deficiente: HbA1c >= 9.0%
+//   - Meta de presion arterial en diabeticos: < 140/90 mmHg
+
+protocolo RiesgoDiabetes {
+
+    entradas {
+        glucosa_ayunas     : decimal;   // mg/dL
+        hba1c              : decimal;   // %
+        presion_sistolica  : entero;    // mmHg
+        imc                : decimal;   // kg/m2
+        edad               : entero;    // anios
+        tiene_hipertension : logico;
+    }
+
+    variables {
+        puntaje : entero = 0;
+        nivel   : texto = "BAJO";
+    }
+
+    reglas {
+        // Criterios diagnosticos de diabetes no controlada
+        si glucosa_ayunas >= 126.0 y hba1c >= 6.5 entonces {
+            asignar puntaje = puntaje + 3;
+            recomendar "Confirmar diagnostico con segunda prueba de laboratorio";
+        }
+
+        si hba1c >= 9.0 entonces {
+            asignar puntaje = puntaje + 4;
+            recomendar "Control glucemico deficiente: intensificar tratamiento";
+        }
+
+        // Factores de riesgo cardiovascular asociados
+        si presion_sistolica >= 140 o tiene_hipertension == verdadero entonces {
+            asignar puntaje = puntaje + 2;
+            recomendar "Evaluar tratamiento antihipertensivo (meta < 140/90)";
+        }
+
+        si imc >= 30.0 entonces {
+            asignar puntaje = puntaje + 2;
+            recomendar "Derivar a nutricion: plan de reduccion de peso";
+        }
+
+        // Riesgo agravado por edad
+        si edad >= 60 y (puntaje >= 4 o hba1c >= 8.0) entonces {
+            asignar puntaje = puntaje + 1;
+            recomendar "Paciente adulto mayor: programar control en 30 dias";
+        }
+
+        // Glucemia en rango de prediabetes (100-125 mg/dL)
+        si glucosa_ayunas >= 100.0 y glucosa_ayunas < 126.0 y no (hba1c >= 6.5) entonces {
+            asignar puntaje = puntaje + 1;
+            recomendar "Rango de prediabetes: indicar cambios de estilo de vida";
+        }
+    }
+
+    resultado {
+        si puntaje >= 7 entonces {
+            asignar nivel = "CRITICO - derivar a endocrinologia de inmediato";
+        }
+        si puntaje >= 4 y puntaje < 7 entonces {
+            asignar nivel = "ALTO - agendar consulta con especialista";
+        }
+        si puntaje >= 2 y puntaje < 4 entonces {
+            asignar nivel = "MODERADO - control en primer nivel de atencion";
+        }
+
+        retornar nivel;
+    }
+}
